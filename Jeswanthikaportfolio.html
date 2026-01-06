@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeswanthika K | Data & Cloud Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366F1; /* Indigo */
+            --secondary: #10B981; /* Emerald */
+            --accent: #8B5CF6; /* Violet */
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        /* Skip to main content for accessibility */
+        .skip-to-content {
+            position: absolute;
+            top: -50px;
+            left: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            z-index: 9999;
+            transition: var(--transition);
+        }
+
+        .skip-to-content:focus {
+            top: 10px;
+            outline: 3px solid var(--accent);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a:focus {
+            background: var(--primary);
+            color: white;
+            outline: none;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 5rem;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .section-header h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-content h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(139, 92, 246, 0.2);
+            z-index: -1;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-container {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-container::before {
+            content: '';
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            border: 3px dashed var(--secondary);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-container i {
+            font-size: 8rem;
+            color: white;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn:hover, .btn:focus {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            outline: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover, .btn-secondary:focus {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-category i {
+            color: var(--secondary);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-item {
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 500;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        /* Timeline for Education & Experience */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--primary);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        .timeline-date {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #D1D5DB;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover, .social-links a:focus {
+            background: var(--primary);
+            transform: translateY(-5px);
+            outline: none;
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* Focus styles for accessibility */
+        *:focus {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .profile-container {
+                width: 280px;
+                height: 280px;
+                margin: 0 auto;
+            }
+
+            .profile-container::before {
+                width: 310px;
+                height: 310px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            main {
+                padding: 1rem;
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+                margin-right: 0;
+            }
+
+            .profile-container {
+                width: 220px;
+                height: 220px;
+            }
+
+            .profile-container::before {
+                width: 250px;
+                height: 250px;
+            }
+
+            .profile-container i {
+                font-size: 6rem;
+            }
+        }
+
+        /* Theme toggle for accessibility */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .high-contrast {
+            --primary: #000000;
+            --secondary: #FF6B00;
+            --accent: #0057B8;
+            --dark: #000000;
+            --light: #FFFFFF;
+            --gray: #333333;
+            --card-bg: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content link for screen readers -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle high contrast mode">
+        <i class="fas fa-contrast"></i>
+    </button>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">J<span>K</span></a>
+            
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" tabindex="0">Home</a></li>
+                <li><a href="#about" tabindex="0">About</a></li>
+                <li><a href="#skills" tabindex="0">Skills</a></li>
+                <li><a href="#education" tabindex="0">Education</a></li>
+                <li><a href="#projects" tabindex="0">Projects</a></li>
+                <li><a href="#contact" tabindex="0">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Hi, I'm <span>Jeswanthika K</span></h1>
+                <p class="tagline">Data-Driven Innovator | Future Cloud & BI Specialist | Aspiring Tech Leader</p>
+                <p>I'm a passionate Computer Science undergraduate specializing in data visualization, cloud computing, and creating impactful tech solutions. I blend technical expertise with leadership to drive digital transformation.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn" tabindex="0">Get in Touch</a>
+                    <a href="#projects" class="btn btn-secondary" tabindex="0">View My Work</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-container">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="section-header">
+                <h2>About Me</h2>
+            </div>
+            <div class="card">
+                <p>I am currently pursuing my <strong>Bachelor of Computer Science at PSGR Krishnammal College for Women</strong> with a CGPA of 7.9 (up to 4th semester). My journey in tech began with web development, expanded into data visualization with <strong>Power BI</strong>, and is now progressing into <strong>cloud computing and DevOps</strong>.</p>
+                <p>Beyond technical skills, I have demonstrated leadership as the <strong>Secretary of the Gender Champion Club</strong> and a <strong>Forum Member</strong> of my college. I believe in using technology to create meaningful change and am passionate about increasing diversity in the tech industry.</p>
+                <p>My goal is to become a Cloud & Business Intelligence specialist who can transform complex data into actionable insights and scalable solutions.</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="section-header">
+                <h2>Technical Skills</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category card">
+                    <h3><i class="fas fa-chart-line"></i> Data & Analytics</h3>
+                    <div class="skill-list">
+                        <span class="skill-item" tabindex="0">Power BI</span>
+                        <span class="skill-item" tabindex="0">MySQL</span>
+                        <span class="skill-item" tabindex="0">Data Visualization</span>
+                        <span class="skill-item" tabindex="0">Business Intelligence</span>
+                    </div>
+                </div>
+                <div class="skill-category card">
+                    <h3><i class="fas fa-code"></i> Web Development</h3>
+                    <div class="skill-list">
+                        <span class="skill-item" tabindex="0">HTML5</span>
+                        <span class="skill-item" tabindex="0">CSS3</span>
+                        <span class="skill-item" tabindex="0">JavaScript</span>
+                        <span class="skill-item" tabindex="0">Responsive Design</span>
+                    </div>
+                </div>
+                <div class="skill-category card">
+                    <h3><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
+                    <div class="skill-list">
+                        <span class="skill-item" tabindex="0">Cloud Computing</span>
+                        <span class="skill-item" tabindex="0">DevOps Fundamentals</span>
+                        <span class="skill-item" tabindex="0">AWS/Azure Basics</span>
+                        <span class="skill-item" tabindex="0">CI/CD Concepts</span>
+                    </div>
+                </div>
+                <div class="skill-category card">
+                    <h3><i class="fas fa-tools"></i> Programming & Tools</h3>
+                    <div class="skill-list">
+                        <span class="skill-item" tabindex="0">Python</span>
+                        <span class="skill-item" tabindex="0">Git</span>
+                        <span class="skill-item" tabindex="0">Problem Solving</span>
+                        <span class="skill-item" tabindex="0">Agile Methodologies</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <div class="section-header">
+                <h2>Education & Certifications</h2>
+            </div>
+            <div class="timeline card">
+                <div class="timeline-item">
+                    <div class="timeline-date">2023 - 2026</div>
+                    <h3>Bachelor of Computer Science</h3>
+                    <p><strong>PSGR Krishnammal College for Women</strong></p>
+                    <p>CGPA: 7.9 (up to 4th semester)</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Completed</div>
+                    <h3>Higher Secondary Education</h3>
+                    <p><strong>Sri Vijay Vidyalaya (Maths-Biology)</strong></p>
+                    <p>Percentage: 79%</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Certifications</div>
+                    <h3>Professional Development</h3>
+                    <ul>
+                        <li>Power BI for Beginners: Build your First Report</li>
+                        <li>Introduction to Cloud Computing</li>
+                        <li>Introduction to Web Development with HTML, CSS, JavaScript</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="section-header">
+                <h2>Projects & Achievements</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="card">
+                    <h3><i class="fas fa-chart-bar"></i> Power BI Sales Dashboard</h3>
+                    <p>Developed an interactive sales analytics dashboard with multiple data sources, KPI tracking, and filtering capabilities for business insights.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-globe"></i> Responsive Portfolio Website</h3>
+                    <p>Created a fully responsive personal portfolio with clean UI, accessibility features, and cross-device compatibility using HTML, CSS, and JavaScript.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-trophy"></i> Paper Presentation</h3>
+                    <p>Researched and presented on "Digital Twinning in the Metaverse", exploring convergence of digital twins and metaverse technology for healthcare and education.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>jeswanthikak@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91-8122403545</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Dharmapuri, Tamil Nadu, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h3>Education</h3>
+                            <p>PSGR Krishnammal College for Women</p>
+                            <p>B.Sc Computer Science (2023-2026)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Send me a message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" class="form-control" required aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" rows="5" required aria-required="true"></textarea>
+                        </div>
+                        <button type="submit" class="btn" tabindex="0">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h2>Jeswanthika K</h2>
+            <p>Data-Driven Innovator | Future Cloud & BI Specialist</p>
+            
+            <div class="social-links">
+                <a href="mailto:jeswanthikak@gmail.com" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://linkedin.com/in/jeswanthikak" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://medium.com/@jeswanthikak" aria-label="Medium">
+                    <i class="fab fa-medium"></i>
+                </a>
+                <a href="https://github.com/jeswanthikak" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            
+            <p class="copyright">© 2023 Jeswanthika K. All rights reserved. | Portfolio v1.0</p>
+            <p class="copyright">"Turning data into decisions, and ideas into impact."</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const isExpanded = navLinks.classList.contains('active');
+            mobileToggle.setAttribute('aria-expanded', isExpanded);
+            mobileToggle.innerHTML = isExpanded ? 
+                '<i class="fas fa-times"></i>' : 
+                '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Theme toggle for high contrast
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('high-contrast');
+            const isHighContrast = document.body.classList.contains('high-contrast');
+            themeToggle.setAttribute('aria-label', 
+                isHighContrast ? 'Toggle normal contrast mode' : 'Toggle high contrast mode');
+            themeToggle.innerHTML = isHighContrast ? 
+                '<i class="fas fa-sun"></i>' : 
+                '<i class="fas fa-contrast"></i>';
+            
+            // Save preference to localStorage
+            localStorage.setItem('highContrast', isHighContrast);
+        });
+
+        // Load saved theme preference
+        if (localStorage.getItem('highContrast') === 'true') {
+            document.body.classList.add('high-contrast');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            themeToggle.setAttribute('aria-label', 'Toggle normal contrast mode');
+        }
+
+        // Contact form handling
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real implementation, you would send this data to a server
+            // For now, we'll just show an alert and reset the form
+            alert(`Thank you ${name}! Your message has been received. I'll get back to you at ${email} as soon as possible.`);
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Focus back to the name field for accessibility
+            document.getElementById('name').focus();
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Keyboard navigation for the whole page
+        document.addEventListener('keydown', (e) => {
+            // Tab key navigation is handled by browser
+            // Escape key closes mobile menu
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                mobileToggle.focus();
+            }
+            
+            // Enter key triggers click on focused element
+            if (e.key === 'Enter' && document.activeElement.classList.contains('skill-item')) {
+                document.activeElement.click();
+            }
+        });
+
+        // Add focus styling to elements when focused via keyboard
+        document.addEventListener('keyup', (e) => {
+            if (e.key === 'Tab') {
+                document.documentElement.classList.add('keyboard-user');
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            document.documentElement.classList.remove('keyboard-user');
+        });
+    </script>
+</body>
+</html>
